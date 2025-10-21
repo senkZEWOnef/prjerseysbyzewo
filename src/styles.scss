@@ -1,1 +1,148 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern 2025 Global Styles with Tailwind */
+
+@layer base {
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+  
+  * {
+    @apply border-gray-200;
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-3xl shadow-glass;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/20 hover:shadow-glass hover:scale-[1.02] hover:-translate-y-1;
+  }
+  
+  /* Neon button */
+  .btn-neon {
+    @apply px-8 py-4 rounded-2xl font-semibold text-white transition-all duration-300 relative overflow-hidden;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    box-shadow: 0 4px 15px 0 rgba(116, 75, 162, 0.75);
+  }
+  
+  .btn-neon:hover {
+    @apply scale-105 shadow-neon-blue;
+    transform: translateY(-2px);
+  }
+  
+  .btn-neon:active {
+    @apply scale-95;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-pr-blue-400 via-pr-green-400 to-pr-orange-400 bg-clip-text text-transparent;
+  }
+  
+  /* Floating animation */
+  .float {
+    @apply animate-float;
+  }
+  
+  /* Modern input */
+  .modern-input {
+    @apply w-full px-6 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pr-blue-400 focus:border-transparent transition-all duration-300;
+  }
+  
+  /* Category button */
+  .category-btn {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 border border-white/30 backdrop-blur-sm;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .category-btn:hover {
+    @apply bg-white/20 scale-105 shadow-lg;
+  }
+  
+  .category-btn.active {
+    @apply bg-gradient-to-r from-pr-blue-500 to-pr-green-500 text-white shadow-neon-blue;
+  }
+  
+  /* Jersey card modern */
+  .jersey-card-modern {
+    @apply glass-card-hover p-6 cursor-pointer relative overflow-hidden;
+  }
+  
+  .jersey-card-modern::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-pr-blue-400/20 via-transparent to-pr-orange-400/20 opacity-0 transition-opacity duration-300;
+  }
+  
+  .jersey-card-modern:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Price tag modern */
+  .price-modern {
+    @apply text-2xl font-bold bg-gradient-to-r from-pr-green-400 to-pr-blue-400 bg-clip-text text-transparent;
+  }
+  
+  /* Badge modern */
+  .badge-modern {
+    @apply px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm border border-white/30;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Loading spinner modern */
+  .spinner-modern {
+    @apply w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin;
+  }
+  
+  /* Navigation modern */
+  .nav-modern {
+    @apply glass-card px-6 py-4 flex items-center justify-between;
+  }
+  
+  /* Container modern */
+  .container-modern {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  /* Text shadows */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  /* Scrollbar styling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Blur utilities */
+  .blur-xs {
+    filter: blur(2px);
+  }
+}

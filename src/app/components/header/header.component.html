@@ -1,0 +1,264 @@
+<!-- Modern 2025 Header with Authentication -->
+<header class="fixed top-0 left-0 right-0 z-50">
+  <!-- Main Navigation -->
+  <nav class="glass-card mx-4 mt-4 px-6 py-4">
+    <div class="container-modern flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center space-x-3 group">
+        <div class="text-3xl">🇵🇷</div>
+        <h1 class="text-2xl font-black gradient-text group-hover:scale-105 transition-transform duration-300">
+          PR Jerseys
+        </h1>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a routerLink="/" 
+           routerLinkActive="text-pr-blue-400" 
+           [routerLinkActiveOptions]="{exact: true}"
+           class="text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+          Inicio
+        </a>
+        <a routerLink="/store" 
+           routerLinkActive="text-pr-blue-400"
+           class="text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+          Tienda
+        </a>
+        <a routerLink="/about" 
+           routerLinkActive="text-pr-blue-400"
+           class="text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+          Sobre Nosotros
+        </a>
+        <a routerLink="/contact" 
+           routerLinkActive="text-pr-blue-400"
+           class="text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+          Contacto
+        </a>
+      </div>
+
+      <!-- Right Side Actions -->
+      <div class="flex items-center space-x-4">
+        
+        <!-- Cart -->
+        <button class="relative category-btn group">
+          <span class="flex items-center space-x-2">
+            <span class="text-xl group-hover:scale-110 transition-transform duration-300">🛒</span>
+            <span class="hidden sm:inline">Carrito</span>
+          </span>
+          <!-- Cart badge -->
+          <div *ngIf="cartCount > 0" 
+               class="absolute -top-2 -right-2 bg-gradient-to-r from-pr-orange-500 to-pr-orange-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-pulse">
+            {{ cartCount }}
+          </div>
+        </button>
+
+        <!-- Authentication Section -->
+        <div *ngIf="!isLoggedIn" class="flex items-center space-x-3">
+          <button (click)="openLoginModal()" 
+                  class="category-btn group">
+            <span class="flex items-center space-x-2">
+              <span class="text-lg group-hover:scale-110 transition-transform duration-300">👤</span>
+              <span class="hidden sm:inline">Iniciar Sesión</span>
+            </span>
+          </button>
+          <button (click)="openRegisterModal()" 
+                  class="btn-neon text-sm px-6 py-2">
+            <span class="relative z-10">Crear Cuenta</span>
+          </button>
+        </div>
+
+        <!-- User Menu (when logged in) -->
+        <div *ngIf="isLoggedIn" class="relative" (clickOutside)="closeUserMenu()">
+          <button (click)="toggleUserMenu()" 
+                  class="category-btn group flex items-center space-x-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-pr-blue-400 to-pr-green-400 rounded-full flex items-center justify-center text-white font-bold">
+              {{ user?.name?.charAt(0).toUpperCase() }}
+            </div>
+            <span class="hidden sm:inline text-white">{{ user?.name }}</span>
+            <span class="text-white text-sm" [class.rotate-180]="userMenuOpen">▼</span>
+          </button>
+
+          <!-- User Dropdown -->
+          <div *ngIf="userMenuOpen" 
+               class="absolute right-0 mt-2 w-64 glass-card border border-white/20 overflow-hidden">
+            <div class="p-4 border-b border-white/10">
+              <div class="text-white font-semibold">{{ user?.name }}</div>
+              <div class="text-white/60 text-sm">{{ user?.email }}</div>
+            </div>
+            <div class="py-2">
+              <a href="#" class="block px-4 py-2 text-white hover:bg-white/10 transition-colors duration-200">
+                Mi Perfil
+              </a>
+              <a href="#" class="block px-4 py-2 text-white hover:bg-white/10 transition-colors duration-200">
+                Mis Pedidos
+              </a>
+              <a href="#" class="block px-4 py-2 text-white hover:bg-white/10 transition-colors duration-200">
+                Favoritos
+              </a>
+              <hr class="border-white/10 my-2">
+              <button (click)="logout()" 
+                      class="w-full text-left px-4 py-2 text-white hover:bg-white/10 transition-colors duration-200">
+                Cerrar Sesión
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button (click)="toggleMobileMenu()" 
+                class="md:hidden category-btn group">
+          <span class="text-xl group-hover:scale-110 transition-transform duration-300">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div *ngIf="mobileMenuOpen" 
+         class="md:hidden mt-6 pt-6 border-t border-white/10 space-y-4">
+      <a routerLink="/" 
+         (click)="closeMobileMenu()"
+         routerLinkActive="text-pr-blue-400" 
+         [routerLinkActiveOptions]="{exact: true}"
+         class="block text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+        Inicio
+      </a>
+      <a routerLink="/store" 
+         (click)="closeMobileMenu()"
+         routerLinkActive="text-pr-blue-400"
+         class="block text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+        Tienda
+      </a>
+      <a routerLink="/about" 
+         (click)="closeMobileMenu()"
+         routerLinkActive="text-pr-blue-400"
+         class="block text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+        Sobre Nosotros
+      </a>
+      <a routerLink="/contact" 
+         (click)="closeMobileMenu()"
+         routerLinkActive="text-pr-blue-400"
+         class="block text-white hover:text-pr-blue-400 font-semibold transition-colors duration-300">
+        Contacto
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- Login Modal -->
+<div *ngIf="showLoginModal" 
+     class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+     (click)="closeLoginModal()">
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+  <div class="glass-card p-8 w-full max-w-md relative z-10" 
+       (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-white">Iniciar Sesión</h2>
+      <button (click)="closeLoginModal()" 
+              class="text-white/60 hover:text-white text-2xl">×</button>
+    </div>
+    
+    <form (ngSubmit)="login()" class="space-y-6">
+      <div>
+        <label class="block text-white font-semibold mb-2">Email</label>
+        <input type="email" 
+               [(ngModel)]="loginForm.email" 
+               name="email"
+               required
+               class="modern-input"
+               placeholder="tu@email.com">
+      </div>
+      <div>
+        <label class="block text-white font-semibold mb-2">Contraseña</label>
+        <input type="password" 
+               [(ngModel)]="loginForm.password" 
+               name="password"
+               required
+               class="modern-input"
+               placeholder="••••••••">
+      </div>
+      <button type="submit" 
+              class="btn-neon w-full">
+        <span class="relative z-10">Iniciar Sesión</span>
+      </button>
+    </form>
+    
+    <div class="mt-6 text-center">
+      <p class="text-white/70">
+        ¿No tienes cuenta? 
+        <button (click)="switchToRegister()" 
+                class="text-pr-blue-400 hover:text-pr-blue-300 font-semibold">
+          Crear cuenta
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div *ngIf="showRegisterModal" 
+     class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+     (click)="closeRegisterModal()">
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+  <div class="glass-card p-8 w-full max-w-md relative z-10" 
+       (click)="$event.stopPropagation()">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-white">Crear Cuenta</h2>
+      <button (click)="closeRegisterModal()" 
+              class="text-white/60 hover:text-white text-2xl">×</button>
+    </div>
+    
+    <form (ngSubmit)="register()" class="space-y-6">
+      <div>
+        <label class="block text-white font-semibold mb-2">Nombre Completo</label>
+        <input type="text" 
+               [(ngModel)]="registerForm.name" 
+               name="name"
+               required
+               class="modern-input"
+               placeholder="Tu nombre completo">
+      </div>
+      <div>
+        <label class="block text-white font-semibold mb-2">Email</label>
+        <input type="email" 
+               [(ngModel)]="registerForm.email" 
+               name="email"
+               required
+               class="modern-input"
+               placeholder="tu@email.com">
+      </div>
+      <div>
+        <label class="block text-white font-semibold mb-2">Contraseña</label>
+        <input type="password" 
+               [(ngModel)]="registerForm.password" 
+               name="password"
+               required
+               class="modern-input"
+               placeholder="••••••••">
+      </div>
+      <div>
+        <label class="block text-white font-semibold mb-2">Confirmar Contraseña</label>
+        <input type="password" 
+               [(ngModel)]="registerForm.confirmPassword" 
+               name="confirmPassword"
+               required
+               class="modern-input"
+               placeholder="••••••••">
+      </div>
+      <button type="submit" 
+              class="btn-neon w-full">
+        <span class="relative z-10">Crear Cuenta</span>
+      </button>
+    </form>
+    
+    <div class="mt-6 text-center">
+      <p class="text-white/70">
+        ¿Ya tienes cuenta? 
+        <button (click)="switchToLogin()" 
+                class="text-pr-blue-400 hover:text-pr-blue-300 font-semibold">
+          Iniciar sesión
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
